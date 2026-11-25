@@ -6,6 +6,7 @@ class _Fun {
     static readonly PreBrError = 'B:';
     static readonly CssFlag = 'x-flag';
     static readonly HideRwd = 'x-hide-rwd';
+    static readonly FidAiData = '_aiData';
     // #endregion
 
     // variables
@@ -78,6 +79,27 @@ class _Fun {
         _Fun._setEvent2(body, 'click');
         _Fun._setEvent2(body, 'change');
     }
+
+    //#region AI 自動開啟/執行 查詢畫面
+    //args type 為 VoiceProgArgDto
+    static getAiData() {
+        return _aa[_Fun.FidAiData];
+    }
+    static setAiData(aiData: Json) {
+        if (_Json.notEmpty(aiData))
+            _aa[_Fun.FidAiData] = aiData;
+    }
+    static clearAiData() {
+        _aa[_Fun.FidAiData] = null;
+    }
+    //檢查 ai data 欄位內容, 使用正向比對
+    static checkAiFid(fid: string, value: string): boolean {
+        var aiData = _aa[_Fun.FidAiData];
+        return (aiData == null || aiData[fid] == null)
+            ? false
+            : (aiData[fid] === value);
+    }
+    //#endregion
 
     //改變語系時呼叫
     static async setLocaleA(locale: string) {

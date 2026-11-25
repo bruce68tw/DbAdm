@@ -1,9 +1,4 @@
-﻿using Base.Models;
-using System.Linq;
-using System.Collections.Generic;
-using DbAdm.Models;
-//using KinmenEntity;
-using Base.Services;
+﻿//using KinmenEntity;
 
 namespace DbAdm.Services
 {

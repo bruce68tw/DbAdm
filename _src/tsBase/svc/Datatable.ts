@@ -50,7 +50,8 @@ class Datatable {
         //default config for dataTables
         var config: Json = {
             //destroy: true,
-            //deferLoading: 0,    //0表示一開始不自動執行
+            //deferLoading (同時表示開始的資料筆數)在 serverSide=true 時才有效，預設是 null，表示初始化"會"發送第一次 Ajax 查詢。
+            //deferLoading: 0,    //0表示初始化後不自動執行(有值就不會自動執行!!)
             pageLength: _Fun.pageRows || 10,
             lengthMenu: _Fun.lengthMenu,
             processing: false,  //use custom processing msg

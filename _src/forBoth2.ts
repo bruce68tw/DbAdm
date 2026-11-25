@@ -1,3 +1,3 @@
-//±N tsView ªº¤½¥Îµ{¦¡¥[¤J forBoth.ts
+//å°‡ tsView çš„å…¬ç”¨ç¨‹å¼åŠ å…¥ forBoth.ts
 import "./tsView/UiView";
 import "./tsView/UiMany";

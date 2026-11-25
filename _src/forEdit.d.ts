@@ -1,4 +1,4 @@
-﻿/**
+/**
  * for IDE 檢查typeScript語法
  * 個別套件做法不同:
  *  moment: UMD套件, tsconfig 加 allowUmdGlobalAccess: true
@@ -152,6 +152,7 @@ declare global {
         FlowNode: typeof FlowNode;
         FlowView: typeof FlowView;
         Page: typeof Page;
+        ModalVoice: typeof ModalVoice;
         //#endregion
 
         //tsView type

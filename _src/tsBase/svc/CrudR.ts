@@ -44,6 +44,10 @@ class CrudR {
         var rform: JQuery = null;
         var rform2: JQuery = null;
         var hasRead: boolean = this.divRead.length > 0;
+
+        //check ai data
+        var isAiQuery = _Fun.checkAiFid('IsQuery', '1');
+
         if (hasRead) {
             rform = $('#formRead');
             if (rform.length === 0) rform = null;
@@ -56,6 +60,18 @@ class CrudR {
             _me.rform = rform;
             _me.rform2 = rform2;
             _me.hasRead = hasRead;
+
+            //如果由AI語音啟動 & 有傳入參數 & 需要2次呼叫AI, 則dt不執行查詢
+            if (isAiQuery) {
+                dtConfig.deferLoading = 0;  //改為不自動查詢!!
+                /*
+                if (dtConfig.deferLoading !== null) {
+                    //不會自動查詢, 對系統無影響, 重設變數為 false
+                    isAiQuery = false;
+                }
+                */
+                //_Fun.clearAiData();     //必須清除 AI data !!
+            }
 
             //4.Create Datatable object
             //傳入 _me.fnAfterFind if any !!
@@ -87,7 +103,79 @@ class CrudR {
         //set _me
         _me.crudR = this;
         _me.divRead = this.divRead;
+
+        //非同步呼叫
+        //自動查詢, 需要2次呼叫AI, 後端必須有 VoiceController
+        if (isAiQuery) {
+            //第2次呼叫AI: 語音欄位 -> 畫面欄位
+            this.callAi2();
+        }
     }
+
+    //第2次呼叫AI服務
+    private async callAi2() {
+        //讀取查詢畫面欄位清單
+        var box = _me.divRead;
+        var aiData = _Fun.getAiData();
+        var fields = _Form.getInputInfos(box);  //包含 rform, rform2
+        // 與 UiNames 逐筆對齊；非下拉欄位保留空陣列，選項只傳顯示文字。
+        const optNames: string[][] = fields.map(field => {
+            const names: string[] = [];
+            const input = _Obj.get(field.Id, box);
+            input?.filter('select').find('option').each(function () {
+                names.push($(this).text().trim());
+            });
+            return names;
+        });
+
+        //對應 VoiceProgArgVo
+        var data = {
+            VoiceText: aiData.VoiceText,
+            UiFids: fields.map(field => field.Id),
+            UiNames: fields.map(field => field.Str),
+            OptNames: optNames,
+        };
+        _Fun.clearAiData();     //必須清除 AI data !!
+
+        //呼叫後端AI
+        var me = this;
+        await _Ajax.getJsonsA('/Voice/GetProgArg', { data: _Json.toStr(data) }, function (rows) {
+            //todo
+            //每一筆包含: Fid, Values(目前只取第一個值)
+            if (_Array.isEmpty(rows)) return;
+
+            for (var i = 0; i < rows.length; i++) {
+                var row = rows[i];
+                _Input.set(row.Fid, row.Values[0], _me.divRead);
+            }
+            me.onFind();
+        })
+    }
+
+    /*
+    //是否需要2次呼叫AI (是否有下拉式欄位)
+    private getAi2Args(form: JQuery) {
+        var args = _Fun.getAiArgs();    //語音指令參數欄位
+        //
+        const fields: { Fid: string; Name: string }[] = [];
+        form.find('[data-type="select"]').each(function () {
+            const field = $(this);
+            const label = _iSelect.getLabelO(field);
+
+            const fid = field.attr('data-fid') || '';
+
+            fields.push({
+                Fid: fid,
+                Name: name
+            });
+        });
+
+
+        // 使用
+        //const fields = getSelectFields($('#formRead'));
+        return _Array.notEmpty(_aa[_Fun.FidAiArgs]);
+    }
+    */
 
     /**
      * viewFile

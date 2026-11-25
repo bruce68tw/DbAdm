@@ -1,9 +1,8 @@
 ﻿using Base.Models;
 using Base.Services;
 using BaseApi.Controllers;
-using BaseApi.Services;
+using BaseWeb.Services;
 using DbAdm.Attributes;
-using DbAdm.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DbAdm.Controllers
@@ -13,12 +12,9 @@ namespace DbAdm.Controllers
     {
         public async Task<ActionResult> Read()
         {
-            //for edit view
-            await using (var db = new Db())
-            {
-                ViewBag.Roles = await _Code.RolesA(db);
-                ViewBag.AuthRanges = await _XpCode.AuthRangesA(db);
-            }
+            await using var db = new Db();
+            ViewBag.Roles = await _XgCode.RolesA(db);
+            ViewBag.AuthRanges = await _XgCode.AuthRangesA(db);
             return View();
         }
 

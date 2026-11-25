@@ -1,6 +1,7 @@
 using Base.Enums;
 using Base.Models;
-using Base.Services;
+using BaseWeb.Models;
+using BaseWeb.Services;
 using Newtonsoft.Json.Linq;
 
 //修改:DbAdm 改成你的專案 -> AdoptAdm

@@ -1,5 +1,26 @@
 //UI表
 class _Form {
+    //讀取畫面輸入欄位的 Fid(Id), Label(Str), Type(Ext)
+    static getInputInfos(form: JQuery): IdStrExtDto[] {
+        const infos: IdStrExtDto[] = [];
+        form.find('.x-input').each(function () {
+            const input = $(this);
+            const label = input.prev('.x-label').clone();
+
+            label.find('.x-required, .ico-info').remove();
+            const text = label.text().trim();
+
+            input.find('[data-fid]').each(function () {
+                const me = $(this);
+                const fid = me.attr('data-fid');
+                const type = me.attr('data-type');
+                if (fid) infos.push({ Id: fid, Str: text, Ext: type });
+            });
+        });
+
+        return infos;
+    }
+
     /**
      * get input values, 排除不儲存的欄位, 可用在多筆的單行
      * param form {object} input form

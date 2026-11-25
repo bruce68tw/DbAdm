@@ -1,10 +1,10 @@
-﻿/**
+/**
  * 共用工具視窗的麥克風錄音控制器，由 _Tool.init 建立一個實例。
  * 公開入口：showVoice 開窗、onStartRecA 切換錄音、startRecA 開始、stopRec 停止。
  * 按「結束錄音」後上傳完整音檔；關窗、離頁與裝置錯誤則丟棄。
  * 後端回傳逐字稿供視窗顯示；目前不執行業務指令。
  */
-class Voice {
+class ModalVoice {
     private modal: JQuery;
     private btnRec: JQuery;
     private timer: JQuery;
@@ -73,7 +73,7 @@ class Voice {
             try {
                 if (active.recorder.state !== 'inactive') active.recorder.stop();
             } finally {
-                this.releaseStream(active.stream);
+                this.clearStream(active.stream);
             }
         }
         this.btnRec.text(this.startLabel).removeClass('btn-danger').addClass('btn-primary');
@@ -97,7 +97,7 @@ class Voice {
                 this.stopRec();
                 this.setVoiceStatus('無法結束錄音，請重試。', true);
             } finally {
-                this.releaseStream(active.stream);
+                this.clearStream(active.stream);
             }
         } else if (!this.pending && !this.uploading) {
             await this.startRecA();
@@ -123,7 +123,7 @@ class Voice {
         try {
             stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             if (!this.isOpen || requestSession !== this.session) {
-                this.releaseStream(stream);
+                this.clearStream(stream);
                 return;
             }
             const recorder = new MediaRecorder(stream);
@@ -167,7 +167,7 @@ class Voice {
             _Btn.setEdit(this.btnRec, true);
             this.setVoiceStatus('錄音中');
         } catch (error) {
-            if (stream) this.releaseStream(stream);
+            if (stream) this.clearStream(stream);
             // 舊請求的失敗不能重設已重新開啟的視窗或新錄音。
             if (this.isOpen && requestSession === this.session) {
                 this.stopRec();
@@ -181,12 +181,16 @@ class Voice {
         }
     }
 
-    /** 上傳採 multipart/form-data，欄位 audio 對應 VoiceController.Cmd 的 IFormFile。 */
+    /** 
+     * 上傳採 multipart/form-data，欄位 audio 對應 VoiceController.Cmd 的 IFormFile。 
+     * voice 參數可以因browser不同而有差異, 必須先呼叫 toWavA 轉換
+     */
     private async sendVoiceA(voice: Blob, session: number): Promise<void> {
         if (!voice.size) {
             this.setVoiceStatus('沒有錄到音訊，請重試。', true);
             return;
         }
+
         const upload = new AbortController();
         this.upload = upload;
         this.uploading = true;
@@ -194,27 +198,41 @@ class Voice {
         this.setVoiceStatus('正在傳送並辨識語音…');
         try {
             // MediaRecorder 產生壓縮容器，先解碼成取樣資料，再編碼為真正的 WAV。
-            const wav = await this.toWavA(voice);
+            const wav = await this.toWavA(voice);   //before check isOpen !!
             if (!this.isOpen || session !== this.session || upload.signal.aborted) return;
-            // 伺服器產生 URL，以支援部署於虛擬目錄；CSRF token 由 Layout 提供。
+
+            // 伺服器產生 URL，以支援虛擬目錄；CSRF token 由 Layout 提供。
             const data = new FormData();
             data.append('audio', wav, 'voice.wav');
-            data.append('__RequestVerificationToken', $('meta[name="csrf-token"]').attr('content') || '');
+            data.append('__RequestVerificationToken', $('meta[name="csrf-token"]').attr('content') || '');  //必要!!
             const resp = await fetch(this.actionUrl, {
                 method: 'POST', body: data, signal: upload.signal, credentials: 'same-origin'
             });
-            const result = await resp.json();
+            const result = await resp.json();   //before check isOpen !!
             if (!this.isOpen || session !== this.session) return;
+
+            //先判斷error msg
+            const errMsg = _Ajax.resultToErrMsg(result);
+            if (_Str.notEmpty(errMsg)) {
+                //result = null;  //reset here !!
+                _Tool.msg(errMsg);
+                return;
+            }
+
+            /*
             if (!resp.ok || !result.Success) {
                 this.setVoiceStatus(result.Message || '語音辨識失敗，請稍後重試。', true);
                 return;
             }
+            */
 
-            //here!!
             //case ok
-            //檢查是否找到功能
-            //var progName = result.ProgName;
-            _Leftmenu.clickByName(result.ProgName);    //開啟功能
+            //是否需要 "查詢" 功能
+            if (result.IsQuery ===  '1')
+                _Fun.setAiData(result);   //註記由AI啟動!!
+
+            //開啟功能
+            _Leftmenu.clickByName(result.ProgName);    
 
             // 使用 text() 顯示逐字稿，不得將音訊中的文字作為 HTML 或程式執行。
             //this.setVoiceStatus(result.Text ? '辨識結果：' + result.Text : result.Message || '未辨識到人聲，請重新錄音。');
@@ -266,8 +284,8 @@ class Voice {
         }
     }
 
-    private releaseStream(stream: MediaStream): void {
+    private clearStream(stream: MediaStream): void {
         stream.getTracks().forEach(track => track.stop());
     }
 }
-window.Voice = Voice;
+window.ModalVoice = ModalVoice;

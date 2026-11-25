@@ -15,10 +15,10 @@ namespace DbAdm.Controllers
         {
             //for edit view
             await using var db = new Db();
-            ViewBag.Users = await _XpCode.UsersA(db);
-            ViewBag.Depts = await _XpCode.DeptsA(db);
-            ViewBag.Progs = await _XpCode.ProgsA(db);
-            ViewBag.AuthRanges = await _XpCode.AuthRangesA(db);
+            ViewBag.Users = await _XgCode.UsersA(db);
+            ViewBag.Depts = await _XgCode.DeptsA(db);
+            ViewBag.Progs = await _XgCode.ProgsA(db);
+            ViewBag.AuthRanges = await _XgCode.AuthRangesA(db);
             return View();
         }
 

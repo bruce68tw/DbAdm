@@ -2,6 +2,7 @@
 using BaseApi.Attributes;
 using BaseApi.Controllers;
 using BaseApi.Services;
+using BaseWeb.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DbAdm.Controllers

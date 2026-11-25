@@ -3,6 +3,7 @@ using Base.Models;
 using Base.Services;
 using BaseApi.Attributes;
 using BaseApi.Controllers;
+using BaseApi.Services;
 using DbAdm.Services;
 using Microsoft.AspNetCore.Mvc;
 

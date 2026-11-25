@@ -13,10 +13,8 @@ namespace DbAdm.Controllers
     {
         public async Task<ActionResult> Read()
         {
-			//for read view
-			ViewBag.Depts = await _XpCode.DeptsA();
-			//for edit view
-			ViewBag.Roles = await _Code.RolesA();
+			ViewBag.Depts = await _XgCode.DeptsA();
+			ViewBag.Roles = await _XgCode.RolesA();
             return View();
         }
 

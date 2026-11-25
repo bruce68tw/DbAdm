@@ -17,7 +17,7 @@ class _Tool {
     static xArea: JQuery;
     static xImage: JQuery;
     static xWork: JQuery;
-    static xVoice: Voice;
+    static xVoice: ModalVoice;
     //static btnVoiceRec: JQuery;
 
     private static _fnOnMsgClose: (() => void) | null | undefined = null;
@@ -34,7 +34,7 @@ class _Tool {
         _Tool.xArea = $('.x-area');
         _Tool.xImage = $('.x-image');
         _Tool.xWork = $('.x-work');
-        _Tool.xVoice = new Voice();
+        _Tool.xVoice = new ModalVoice();
     }
 
     /** 共用導覽列的語音視窗入口，錄音生命週期交由 Voice 管理。 */

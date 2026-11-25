@@ -2,6 +2,7 @@ using Base.Enums;
 using Base.Interfaces;
 using Base.Models;
 using Base.Services;
+using BaseApi.Interfaces;
 using BaseApi.Services;
 using BaseWeb.Services;
 using DbAdm.Models;

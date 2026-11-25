@@ -1,5 +1,5 @@
-//½s¿è & «Ø¸m³£»İ­n¦¹ÀÉ®×
-//for gulp ¼g¤J base.min.js
+//ç·¨è¼¯ & å»ºç½®éƒ½éœ€è¦æ­¤æª”æ¡ˆ
+//for gulp å¯«å…¥ base.min.js
 import "./tsBase/enum/EditModeEstr";
 import "./tsBase/enum/FunEstr";
 import "./tsBase/enum/InputTypeEstr";
@@ -31,27 +31,11 @@ import "./tsBase/svc/_Dom";
 import "./tsBase/svc/_Edit";
 import "./tsBase/svc/_Error";
 import "./tsBase/svc/_File";
-import "./tsBase/svc/_Flow";
 import "./tsBase/svc/_Form";
 import "./tsBase/svc/_Fun";
 import "./tsBase/svc/_Group";
 import "./tsBase/svc/_Helper";
 import "./tsBase/svc/_Html";
-import "./tsBase/svc/_iBase";
-import "./tsBase/svc/_iCheck";
-import "./tsBase/svc/_iColor";
-import "./tsBase/svc/_iDate";
-import "./tsBase/svc/_iDt";
-import "./tsBase/svc/_iFile";
-import "./tsBase/svc/_iHtml";
-import "./tsBase/svc/_iLink";
-import "./tsBase/svc/_Input";
-import "./tsBase/svc/_iNum";
-import "./tsBase/svc/_iRadio";
-import "./tsBase/svc/_iRead";
-import "./tsBase/svc/_iSelect";
-import "./tsBase/svc/_iText";
-import "./tsBase/svc/_iTextarea";
 import "./tsBase/svc/_Json";
 import "./tsBase/svc/_Jwt";
 import "./tsBase/svc/_Leftmenu";
@@ -78,20 +62,39 @@ import "./tsBase/svc/CrudR";
 import "./tsBase/svc/Datatable";
 import "./tsBase/svc/EditMany";
 import "./tsBase/svc/EditOne";
-import "./tsBase/svc/FlowLine";
-import "./tsBase/svc/FlowMany";
-import "./tsBase/svc/FlowNode";
-import "./tsBase/svc/FlowView";
 import "./tsBase/svc/Page";
+import "./tsBase/svc/ModalVoice";
 
-//¥[¤W tsView
+import "./tsBase/svc/input/_iBase";
+import "./tsBase/svc/input/_iCheck";
+import "./tsBase/svc/input/_iColor";
+import "./tsBase/svc/input/_iDate";
+import "./tsBase/svc/input/_iDt";
+import "./tsBase/svc/input/_iFile";
+import "./tsBase/svc/input/_iHtml";
+import "./tsBase/svc/input/_iLink";
+import "./tsBase/svc/input/_Input";
+import "./tsBase/svc/input/_iNum";
+import "./tsBase/svc/input/_iRadio";
+import "./tsBase/svc/input/_iRead";
+import "./tsBase/svc/input/_iSelect";
+import "./tsBase/svc/input/_iText";
+import "./tsBase/svc/input/_iTextarea";
+
+import "./tsBase/svc/flow/_Flow";
+import "./tsBase/svc/flow/FlowLine";
+import "./tsBase/svc/flow/FlowMany";
+import "./tsBase/svc/flow/FlowNode";
+import "./tsBase/svc/flow/FlowView";
+
+//åŠ ä¸Š tsView
 import "./tsView/XpVo";
 import "./forBoth2";
 
-//¥²¶·¦Û¦æ©w¸q
+//å¿…é ˆè‡ªè¡Œå®šç¾©
 type Json = Record<string, any>;
 
-//ÂX¥R Window «¬§O
+//æ“´å…… Window å‹åˆ¥
 declare global {
     interface Window {
         _aa: Json,   //global varaiables
@@ -102,7 +105,7 @@ declare global {
     }
 }
 
-//°õ¦æ®É¯uªº«Ø¥ßÅÜ¼Æ
+//åŸ·è¡Œæ™‚çœŸçš„å»ºç«‹è®Šæ•¸
 window._aa = {};
 window._xp = new XpVo();
 window._me = new MeDto();

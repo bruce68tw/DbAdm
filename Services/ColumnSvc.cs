@@ -13,7 +13,7 @@ namespace DbAdm.Services
             var sql = $@"
 select 
     c.Id, c.Fid, c.Name, c.DataType
-from dbo.[Column] c
+from dbo.Column c
 where c.TableId='{tableId}'
 and c.Status=1
 order by c.Sort

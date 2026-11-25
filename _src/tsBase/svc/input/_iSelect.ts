@@ -10,6 +10,18 @@ class _iSelect extends _iBase {
     }
     */
 
+    //get label text
+    static getLabelO(obj: JQuery): string {
+        // XiSelect 水平／垂直排版的標題，都在 .x-input 前方
+        const label = obj.closest('.x-input')
+            .prev('.x-label, .x-vlabel')
+            .clone();
+
+        // 移除必填星號與提示圖示，只保留欄位名稱
+        label.find('.x-required, .ico-info').remove();
+        return label.text().trim();
+    }
+
     //#region override
     static getO(obj: JQuery): string {
         return (obj.length === 0)

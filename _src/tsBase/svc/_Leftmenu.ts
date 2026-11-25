@@ -26,7 +26,7 @@ class _Leftmenu {
         });
     }
 
-    //開啟功能
+    //開啟功能 by 顯示名稱
     static clickByName(name:string) {
         _Leftmenu.menu.find("a").filter(function () {
             return $(this).text().trim() == name;

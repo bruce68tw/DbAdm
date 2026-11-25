@@ -1,6 +1,6 @@
-using Base.Enums;
-using Base.Models;
 using Base.Services;
+using BaseWeb.Models;
+using BaseWeb.Services;
 
 //修改:DbAdm 改成你的專案 -> AdoptAdm
 //修改:Column 改成你的controller -> Maker
@@ -13,7 +13,7 @@ namespace DbAdm.Services
             //修改:改成實際要寫入的資料表資訊
             return new EditDto()
             {                
-                Table = "dbo.[Column]",
+                Table = "dbo.Column",
                 PkeyFid = "Id",
                 Col4 = null,    //Creator,Created,Reviser,Revised 4個欄位
 

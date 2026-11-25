@@ -10,15 +10,15 @@ namespace DbAdm.Services
         public const string TableType = "TableType";
         public const string UiItemType = "UiItemType";
         public const string RptType = "IssueRptType";
-        
+
 
         #region 1.master table to codes
+        /*
         public static async Task<List<IdStrDto>> DeptsA(Db? db = null)
         {
-            return await _Code.TableToCodesA("XpDept", db);
+            return await _XgCode.TableToCodesA("XpDept", db);
         }
 
-        /*
         public static async Task<List<IdStrDto>?> RolesA(Db? db = null)
         {
             //return await _Db.TableToCodesA("XpRole", db);
@@ -31,26 +31,24 @@ order by Sort
 ";
             return await _Code.SqlToCodesA(sql, db);
         }
-        */
 
         public static async Task<List<IdStrDto>> UsersA(Db? db = null)
         {
-            return await _Code.TableToCodesA("dbo.XpUser", db);
+            return await _XgCode.TableToCodesA("dbo.XpUser", db);
         }
-        /*
         public static async Task<List<IdStrDto>?> ReportersA(Db? db = null)
         {
             return await _Db.TableToCodesA("Reporter", db);
         }
-        */
         public static async Task<List<IdStrDto>> ProgsA(Db? db = null)
         {
-            return await _Code.TableToCodesA("dbo.XpProg", db, "Sort");
+            return await _XgCode.TableToCodesA("dbo.XpProg", db, "Sort");
         }
+        */
 
         public static async Task<List<IdStrDto>> ProjectsA(Db? db = null)
         {
-            return await _Code.TableToCodesA("dbo.Project", db, "Name");
+            return await _XgCode.TableToCodesA("dbo.Project", db, "Name");
         }
 
         #endregion
@@ -92,59 +90,62 @@ where Type='InputType'
 and Ext='Q'
 order by Sort
 ";
-            return await _Code.SqlToCodesA(sql, db);
+            return await _XgCode.SqlToCodesA(sql, db);
         }
 
         
         public static async Task<List<IdStrDto>?> RptTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA(RptType, db);
+            return await _XgCode.TypeToCodesA(RptType, db);
         }
         public static async Task<List<IdStrDto>?> UiItemTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA(UiItemType, db);
+            return await _XgCode.TypeToCodesA(UiItemType, db);
         }
         public static async Task<List<IdStrDto>?> TableTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA(TableType, db);
+            return await _XgCode.TypeToCodesA(TableType, db);
         }
         public static async Task<List<IdStrDto>?> SurveySatisesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("SurveySatis", db);
+            return await _XgCode.TypeToCodesA("SurveySatis", db);
         }
 
         public static async Task<List<IdStrDto>?> RitemTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("RitemType", db);
+            return await _XgCode.TypeToCodesA("RitemType", db);
         }
 
         public static async Task<List<IdStrDto>?> InputTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("InputType", db);
+            return await _XgCode.TypeToCodesA("InputType", db);
         }
 
         public static async Task<List<IdStrDto>?> CheckTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("CheckType", db);
+            return await _XgCode.TypeToCodesA("CheckType", db);
         }
 
         public static async Task<List<IdStrDto>?> QitemOpsA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("QitemOp", db);
+            return await _XgCode.TypeToCodesA("QitemOp", db);
         }
 
         public static async Task<List<IdStrDto>?> AuthTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("AuthType", db);
+            return await _XgCode.TypeToCodesA("AuthType", db);
         }
 
+        /*
         public static async Task<List<IdStrDto>?> AuthRangesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA("AuthRange", db);
+            return await _XgCode.TypeToCodesA("AuthRange", db);
         }
+        */
+
         public static async Task<List<IdStrDto>?> IssueTypesA(Db? db = null)
         {
-            return await _Code.TypeToCodesA(_Xp.IssueType, db);
+            return await _XgCode.TypeToCodesA(_Xp.IssueType, db);
         }
 
         /*
@@ -176,7 +177,7 @@ from dbo.XpCode
 where Type='{0}'
 order by Sort
 ", type);
-            return await _Code.SqlToCodeExtsA(sql, db);
+            return await _XgCode.SqlToCodeExtsA(sql, db);
         }
         #endregion
 
@@ -230,7 +231,7 @@ where ProjectId=@Id
 order by Sort
 ";
             var rows = await _Db.GetModelsA<IdStrDto>(sql, ["Id", projectId], db) ?? [];
-            return _Code.AddEmpty(rows, _Locale.GetBaseRes().PlsSelect);
+            return _XgCode.AddEmpty(rows, _Locale.GetBaseRes().PlsSelect);
         }
 
         #endregion
@@ -253,8 +254,8 @@ from dbo.[Table]
 where ProjectId=@Id
 order by Code
 ";
-            var rows = await _Code.SqlToCodesA(sql, db, ["Id", projectId]);
-            return _Code.AddEmpty(rows, _Locale.GetBaseRes().PlsSelect);
+            var rows = await _XgCode.SqlToCodesA(sql, db, ["Id", projectId]);
+            return _XgCode.AddEmpty(rows, _Locale.GetBaseRes().PlsSelect);
             //rows.Insert(0, new IdStrDto() { Id = "", Str = _Locale.GetBaseRes().PlsSelect });
             //return rows;
         }
