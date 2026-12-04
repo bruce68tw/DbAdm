@@ -1,7 +1,8 @@
 $(function () {
     _me.init();
 });
-class XpFlowVo {
+
+class XgFlowVo {
     //save, back button
     divEditTbar = $('#divEditTbar');
 
@@ -88,11 +89,10 @@ class XpFlowVo {
         _me.crudR.swap(toRead, _vo.divFlowTest);
     }
 }
-_vo = new XpFlowVo();
-//const vo = _vo as XpFlowVo;
+_vo = new XgFlowVo();
 
 _me = {
-    init () {        
+    init () {
         //datatable config
         var config = {
             columns: [
@@ -116,13 +116,13 @@ _me = {
             ],
         };
 
-        const vo = _vo as XpFlowVo;
+        const vo = _vo as XgFlowVo;
         new CrudR(config, [null, vo.mNode, vo.mLine]);
     },
 
     //auto called
     fnAfterSwap(toRead) {
-        const vo = _vo as XpFlowVo;
+        const vo = _vo as XgFlowVo;
         if (toRead) {
             _Obj.hide(vo.divEditTbar);
         } else {
@@ -133,7 +133,7 @@ _me = {
     //auto called !!
     //reset when create
     fnAfterOpenEdit(fun, json) {
-        const vo = _vo as XpFlowVo;
+        const vo = _vo as XgFlowVo;
         var isAdd = (fun === FunEstr.Create);
         if (isAdd) {
             vo.flowMany.reset();
