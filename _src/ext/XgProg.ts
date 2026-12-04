@@ -1,0 +1,35 @@
+﻿$(function () {
+    _me.init();
+});
+
+_vo = {
+    mRoleProg: new EditMany('', 'tbodyRoleProg', 'tplRoleProg', 'tr'),
+}
+
+_me = {
+    init() {
+        //datatable config
+        var config = {
+            columns: [
+                { data: 'Code' },
+                { data: 'Name' },
+                { data: 'Url' },
+                { data: 'AuthRow' },
+                { data: 'Sort' },
+                { data: '_Crud' },
+            ],
+            columnDefs: [
+                { targets: [3], render(data) {
+                    return _me.crudR.dtYesEmpty(data);
+                }},
+                { targets: [5], render(data, type, full) {
+                    return _me.crudR.dtCrudFun(full.Id, full.Name, '*');
+                }},
+            ],
+        };
+
+        //initial
+        new CrudR(config, [null, _vo.mRoleProg]);
+    },
+
+}; //class

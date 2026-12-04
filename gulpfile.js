@@ -13,8 +13,9 @@ const path = require("path");
 
 const dirSrc = "_src/";
 
-//是否傳入 -a 表示 build all, 否則只 build tsView
+//傳入 -a:build all, -i:build api, 否則只 build tsView
 const isAll = process.argv.includes('-a'); 
+const isApi = process.argv.includes('-i'); 
 
 // Clean
 function cleanTask() {
@@ -22,7 +23,8 @@ function cleanTask() {
         "wwwroot/base.min.js",
         "wwwroot/lib.min.js",
         "wwwroot/base.min.css",
-        "wwwroot/lib.min.css"
+        "wwwroot/lib.min.css",
+        "wwwroot/jsBase.min.js"
     ], {
         read: false,
         allowEmpty: true
@@ -46,6 +48,17 @@ async function doTsBase() {
         platform: "browser",
         target: ["es2019"]
     });
+}
+
+// jsBase to w3/jsBase.min.js
+// 專案參照 api 時提供輕量 javascript library
+function doJsBase() {
+    return gulp.src(`${dirSrc}jsBase/*.js`)
+        .pipe(sourcemaps.init())
+        .pipe(concat("jsBase.min.js"))
+        .pipe(terser())
+        .pipe(sourcemaps.write("."))
+        .pipe(gulp.dest("wwwroot"));
 }
 
 // tsView to w3/jsView
@@ -74,9 +87,33 @@ async function doTsView() {
     }
 }
 
+// ext/*.ts to w3/ext/*.js
+async function doTsExt() {
+    const dir = `${dirSrc}ext`
+    const files = fs.readdirSync(dir)
+        .filter(x => x.endsWith(".ts"));
+
+    //組態參考 doTsView
+    for (const file of files) {
+        const name = path.basename(file, ".ts");
+        await esbuild.build({
+            entryPoints: [`${dir}/${file}`],
+            minify: true,
+            bundle: false,  //重要!! (false)single file, 如果true會merge base
+            treeShaking: false,
+            sourcemap: true,
+            outfile: `wwwroot/ext/${name}.js`,   //檔名不使用min, 因為需要import .js
+            format: "iife",
+            platform: "browser",
+            target: ["es2019"]
+        });
+    }
+}
+
 // jsLib to w3/lib.min.js
 function doJsLib() {
     //JS 順序很重要, pjax在dayjs上面, 全部使用 UMD 版本
+    //terser 會進行壓縮
     const dir = `${dirSrc}jsLib/`;
     return gulp.src([
             `${dir}jquery-3.7.1.min.js`,
@@ -90,9 +127,9 @@ function doJsLib() {
             //`${dir}customParseFormat-1.11.21.js`,
             `${dir}mustache-3.1.0.min.js`,
             `${dir}chart-4.4.1.min.js`,
-            `${dir}chartjs-plugin-datalabels-2.1.0.min.js`, //顯示label
-            `${dir}svg-3.2.min.js`,
-            `${dir}svg.draggable-3.0.3.min.js`
+            `${dir}chartjs-plugin-datalabels-2.1.0.min.js` //顯示label
+            //`${dir}svg-3.2.min.js`,
+            //`${dir}svg.draggable-3.0.3.min.js`
         ])
         .pipe(sourcemaps.init())
         .pipe(concat("lib.min.js"))
@@ -164,11 +201,12 @@ function watch() {
 
 // Build
 //傳入 a 表示build all(-a)
-const build = isAll
-    ? gulp.series(
+const build = isAll ? gulp.series(
         cleanTask,
         doTsBase,
+        doJsBase,
         doTsView,
+        doTsExt,
         doJsLib,
         doCssBase,
         doCssLib,
@@ -177,14 +215,22 @@ const build = isAll
         doLang('zh-CN'),
         doLang('en-US'),
         //doFont
-    )
-    : gulp.series(
+    ) : 
+    isApi ? gulp.series(
+        doJsBase,
+        doLang('zh-TW'),
+        doLang('zh-CN'),
+        doLang('en-US'),
+        //doFont
+    ) :
+    gulp.series(
         doTsView,
     );
 
 // Export
 exports.clean = cleanTask;
 exports.tsBase = doTsBase;
+exports.jsBase = doJsBase;
 exports.tsView = doTsView;
 exports.cssBase = doCssBase;
 //exports.locale = doLocale;

@@ -2,26 +2,18 @@
 @ECHO OFF
 rem use robocopy instead of xcopy
 
-rem for !var! Delayed Expansion
-setlocal enabledelayedexpansion
-cls
 
-rem === Vote related ===
-rem set toNames=BaoAdm BaoCust
-rem === Hr related ===
-rem set toNames=DbAdm Mantis TplMvc
-rem === Bao related ===
-rem set toNames=BaoAdm BaoCust
-rem === All ===
-rem set toNames=DbAdm Mantis TplMvc BaoAdm BaoCust
-rem set toNames=Mantis TplMvc BaoAdm BaoCust
-
-rem(常用) 
+rem === set first === 
 set dirPrj=c:\_project
 rem set toNames=DbAdm GroupProg AdoptAdm TplMvc
 set fromName=DbAdm
 rem set toNames=Early GroupProg AdoptAdm TplMvc HrAdm DbEden
-set toNames=TplMvc
+set toNames=DemoAdm
+
+
+rem for !var! Delayed Expansion
+setlocal enabledelayedexpansion
+cls
 
 set fromPrj=%dirPrj%\%fromName%
 set fromSrc=%fromPrj%\_src
@@ -41,6 +33,8 @@ for %%a in (%toNames%) do (
 	robocopy %fromSrc%\cssLib !toSrc!\cssLib *
 	robocopy %fromSrc%\jsLib !toSrc!\jsLib *
 	robocopy %fromSrc%\tsBase !toSrc!\tsBase * /E
+	robocopy %fromSrc%\jsBase !toSrc!\jsBase * /E
+	robocopy %fromSrc%\ext !toSrc!\ext * /E
 
 	rem copy wwwroot
 	robocopy %fromW3%\ext !toW3!\ext *

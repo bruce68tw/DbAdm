@@ -38,8 +38,11 @@
 
   <ItemGroup>
 	<Compile Remove="Controllers\UiController.cs" />
-	<Content Include="key.txt" />
     <Content Include="_image\noImage.jpg">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="_src\ext\summernote-bs5-bruce.min.js">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
@@ -85,6 +88,10 @@
 
   <ItemGroup>
     <TypeScriptCompile Include="_src\tsView\UiView.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="_src\jsBase\" />
   </ItemGroup>
 
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>

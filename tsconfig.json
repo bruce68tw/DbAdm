@@ -26,7 +26,8 @@
     "./_src/forEdit.d.ts", //建立全域變數 for tsBase
     "./_src/forEdit2.d.ts", //建立全域變數 for tsView
     "./_src/tsBase/**/*.ts",
-    "./_src/tsView/*.ts"
+    "./_src/tsView/*.ts",
+    "./_src/ext/*.ts"
   ],
   "exclude": [
     "node_modules" //排除 npm 套件

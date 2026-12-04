@@ -1,0 +1,2 @@
+(()=>{$(function(){_me.init()}),_vo={mRoleProg:new EditMany("","tbodyRoleProg","tplRoleProg","tr")},_me={init(){var r={columns:[{data:"Code"},{data:"Name"},{data:"Url"},{data:"AuthRow"},{data:"Sort"},{data:"_Crud"}],columnDefs:[{targets:[3],render(t){return _me.crudR.dtYesEmpty(t)}},{targets:[5],render(t,a,e){return _me.crudR.dtCrudFun(e.Id,e.Name,"*")}}]};new CrudR(r,[null,_vo.mRoleProg])}};})();
+//# sourceMappingURL=XgProg.js.map

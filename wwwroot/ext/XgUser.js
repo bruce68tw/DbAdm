@@ -1,0 +1,2 @@
+(()=>{$(function(){_me.init()}),_vo={mUserRole:new EditMany("Id","divRoles")},_me={init(){var r={columns:[{data:"Account",sortable:!0},{data:"Name",sortable:!0},{data:"DeptName"},{data:"Status",sortable:!0},{data:"_Crud"}],columnDefs:[{targets:[3],render:function(e){return _me.crudR.dtStatusName(e)}},{targets:[4],render:(e,a,t)=>_me.crudR.dtCrudFun(t.Id,t.Name,"*")}]};_vo.mUserRole.initUrm(["Id","RoleId"]),new CrudR(r,[null,_vo.mUserRole])}};})();
+//# sourceMappingURL=XgUser.js.map

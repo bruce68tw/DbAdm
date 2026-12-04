@@ -19,5 +19,6 @@
 其他說明：
   npx tsc：編譯全部TS(輸出到 _srcOut)
   gulp -a：打包全部 ts
+  gulp -i：打包全部 jsBase for api
   gulp：打包 tsView
   
